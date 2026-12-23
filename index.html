@@ -21,12 +21,12 @@
     <fieldset id="views"><legend>Algorithm</legend></fieldset>
     <div class="group">
       <button id="run" class="main">Pause</button>
-      <label class="slide">Speed <input id="speed" type="range" min="1" max="10" value="5"></label>
+      <label class="slide">Speed <input id="speed" type="range" autocomplete="off" min="1" max="10" value="5"></label>
     </div>
   </div>
 
   <div id="boards"></div>
-  <label class="time"><span>Drag to rewind</span><input id="time" type="range" min="0" max="1000" value="0"></label>
+  <label class="time"><span>Drag to rewind</span><input id="time" type="range" autocomplete="off" min="0" max="1000" value="0"></label>
   <p id="result" role="status"></p>
 
   <div class="options">
@@ -38,7 +38,7 @@
     </form>
     <div>
       <label for="count">Slices: <output id="countout"></output></label>
-      <div class="group"><input id="count" type="range" min="16" max="128" step="8"><button id="sound" aria-pressed="false">Sound off</button></div>
+      <div class="group"><input id="count" type="range" autocomplete="off" min="16" max="128" step="8"><button id="sound" aria-pressed="false">Sound off</button></div>
     </div>
   </div>
   <p class="hint">You can also drag across any strip to mess it up yourself.</p>

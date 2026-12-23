@@ -16,7 +16,7 @@
 
   function radios(box, group, items, on) {
     box.insertAdjacentHTML('beforeend', items.map(([label, value], k) =>
-      `<label><input type="radio" name="${group}" value="${value}" ${k ? '' : 'checked'}><span>${label}</span></label>`).join(''));
+      `<label><input type="radio" autocomplete="off" name="${group}" value="${value}" ${k ? '' : 'checked'}><span>${label}</span></label>`).join(''));
     box.addEventListener('change', e => on(e.target.value));
   }
 
