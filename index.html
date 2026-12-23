@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorting race</title>
+<meta name="description" content="Watch five sorting algorithms race to put a name back together.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Sorting race</h1>
+      <p>One name, cut into slices and mixed up. Watch each algorithm put it back together, and see which one you can read first.</p>
+    </div>
+    <p class="by">Built by <a href="https://cormacgreaney.com">Cormac Greaney</a>, code on <a href="https://github.com/cormacGreaney/sorting-visualiser">GitHub</a></p>
+  </header>
+
+  <div class="bar">
+    <fieldset id="views"><legend>Algorithm</legend></fieldset>
+    <div class="group">
+      <button id="run" class="main">Pause</button>
+      <label class="slide">Speed <input id="speed" type="range" min="1" max="10" value="5"></label>
+    </div>
+  </div>
+
+  <div id="boards"></div>
+  <label class="time"><span>Drag to rewind</span><input id="time" type="range" min="0" max="1000" value="0"></label>
+  <p id="result" role="status"></p>
+
+  <div class="options">
+    <fieldset id="orders"><legend>How mixed up is it?</legend></fieldset>
+    <fieldset id="looks"><legend>What to sort</legend></fieldset>
+    <form id="nameform">
+      <label for="name">Use your own name</label>
+      <div class="group"><input id="name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Type a name"><button>Mix it up</button></div>
+    </form>
+    <div>
+      <label for="count">Slices: <output id="countout"></output></label>
+      <div class="group"><input id="count" type="range" min="16" max="128" step="8"><button id="sound" aria-pressed="false">Sound off</button></div>
+    </div>
+  </div>
+  <p class="hint">You can also drag across any strip to mess it up yourself.</p>
+</main>
+
+<section aria-label="How each algorithm works">
+  <article>
+    <h2>Bubble</h2>
+    <p>Compares neighbours and swaps them if they're the wrong way round, again and again. Easy to follow and very slow: double the list and it does about four times the work.</p>
+  </article>
+  <article>
+    <h2>Insertion</h2>
+    <p>Takes each slice in turn and slides it back into place, like sorting a hand of cards. Slow on a proper mess, but hard to beat when the list is nearly sorted.</p>
+  </article>
+  <article>
+    <h2>Merge</h2>
+    <p>Sorts each half, then zips the halves together. The starting order hardly matters to it. The catch is that it needs spare room to work in.</p>
+  </article>
+  <article>
+    <h2>Quick</h2>
+    <p>Picks one slice, puts everything smaller on its left, then repeats on each side. This one always picks the last slice, which is fast on a shuffled list and terrible on one that's nearly sorted. Try it.</p>
+  </article>
+  <article>
+    <h2>Heap</h2>
+    <p>Arranges the list so the biggest slice is always on top, then takes it off and repeats. It looks like chaos until the very end, but it never has a really bad day.</p>
+  </article>
+</section>
+
+<footer>
+  <h2>Why I built this</h2>
+  <p>Sorting is about as basic as it gets in my area, so I wanted a fun way to show that I know how it works underneath. It made sense to build something hands-on. Type in your name, mess it up, and watch five different ideas put it right.</p>
+</footer>
+
+<script src="algorithms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

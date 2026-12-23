@@ -1,0 +1,89 @@
+@font-face { font-family: Gabarito; src: url(gabarito.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+
+:root {
+  --page: #ffc526;
+  --ink: #10143f;
+  --board: #fff6da;
+  --first: #ff5a3c;
+  --middle: #cf2f74;
+  --last: #2230c4;
+  --letters: #ffffff;
+  --teal: #17b3a3;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.5 Gabarito, "Trebuchet MS", sans-serif; overflow-x: clip; }
+main { max-width: 1160px; margin: auto; padding: 28px 20px 40px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.05; letter-spacing: -.01em; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 6px 32px; margin-bottom: 20px; }
+header p { margin-top: 6px; max-width: 62ch; }
+a { color: inherit; text-underline-offset: 3px; }
+
+.bar, .group, fieldset { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bar { gap: 12px 24px; justify-content: space-between; }
+fieldset { margin: 0; padding: 0; border: 0; }
+.bar legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+button, fieldset span, #name { font: inherit; font-weight: 500; min-height: 44px; padding: 8px 16px; border-radius: 6px; border: 2px solid #10143f66; background: none; color: inherit; }
+button, fieldset label { cursor: pointer; touch-action: manipulation; }
+button:hover, fieldset label:hover span { border-color: var(--ink); }
+button.main { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; min-width: 116px; }
+button[aria-pressed=true] { background: var(--ink); color: #fff; }
+fieldset label { position: relative; }
+fieldset input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+fieldset span { display: block; }
+fieldset input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+:focus-visible, fieldset input:focus-visible + span { outline: 3px solid var(--last); outline-offset: 3px; }
+input[type=range] { accent-color: var(--ink); height: 44px; margin: 0; }
+.slide { display: flex; align-items: center; gap: 10px; }
+.slide input { width: 110px; }
+
+#boards { display: grid; gap: 10px; margin: 16px 0 6px; }
+figure { margin: 0; display: grid; gap: 8px; }
+canvas { display: block; width: 100%; height: clamp(220px, 44vh, 400px); border-radius: 6px; cursor: grab; touch-action: pan-y; }
+canvas:active { cursor: grabbing; }
+figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+figcaption b { font-size: 22px; }
+figcaption em { font-style: normal; font-weight: 700; padding: 0 8px; border-radius: 4px; background: var(--ink); color: #fff; }
+figcaption em:empty { display: none; }
+.race figure { grid-template-columns: 176px minmax(0, 1fr); gap: 16px; align-items: center; }
+.race canvas { height: 82px; }
+.race figcaption { order: -1; gap: 0 10px; }
+.race figcaption span { flex-basis: 100%; font-size: 15px; }
+.time { display: flex; align-items: center; gap: 16px; }
+.time span { width: 176px; flex: none; }
+.time input { flex: 1; }
+#result { min-height: 3em; max-width: 72ch; font-size: 19px; }
+
+.options { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-top: 12px; }
+legend, .options label { padding: 0; margin-bottom: 6px; font-weight: 700; }
+fieldset label { margin: 0 !important; }
+#name { width: 136px; background: #fff; border-color: var(--ink); cursor: text; }
+#name::placeholder { color: #5b5f8c; opacity: 1; }
+#count { width: 110px; }
+.hint { margin-top: 16px; }
+
+section { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+article { grid-column: span 2; padding: 36px clamp(20px, 3vw, 44px) 44px; background: var(--first); }
+article:nth-child(2) { background: var(--teal); }
+article:nth-child(3) { background: var(--board); }
+article:nth-child(n+4) { grid-column: span 3; color: #fff; }
+article:nth-child(4) { background: var(--last); }
+article:nth-child(5) { background: var(--ink); }
+h2 { font-size: 30px; line-height: 1.1; margin-bottom: 10px; }
+article p { max-width: 52ch; }
+footer { max-width: 1160px; margin: auto; padding: 48px 20px 64px; }
+footer p { max-width: 64ch; font-size: 19px; }
+
+@media (max-width: 760px) {
+  main { padding: 20px 14px 32px; }
+  button, fieldset span { padding: 8px 12px; }
+  .race figure { grid-template-columns: 1fr; gap: 4px; }
+  canvas { height: 200px; }
+  .race canvas { height: 58px; }
+  .race figcaption span { flex-basis: auto; }
+  .race figcaption b { font-size: 18px; }
+  .time span { width: auto; }
+  section { grid-template-columns: 1fr; }
+  article, article:nth-child(n+4) { grid-column: auto; }
+}
